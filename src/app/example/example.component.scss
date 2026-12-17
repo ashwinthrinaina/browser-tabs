@@ -1,26 +1,47 @@
-.buttons {
+:host {
+  display: block;
+}
+
+.theme-bar {
   display: flex;
-  flex-direction: row;
-  gap: 10px;
-  margin-left: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--mat-sys-surface-container-high);
+  color: var(--mat-sys-on-surface);
 }
 
-.gris-background {
-    background-color: #f5f5f5;
+.theme-bar__title {
+  font: var(--mat-sys-title-small);
+  margin-right: auto;
 }
 
-:root {
-  --main-color: #339900;
-  .success-color {
-    color: #339900;
+.swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid var(--mat-sys-surface-container-high);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--mat-sys-outline-variant);
+  transition: box-shadow 150ms ease;
+
+  &[aria-checked="true"] {
+    box-shadow: 0 0 0 2px var(--mat-sys-on-surface);
   }
-  .warning-color {
-    color: rgb(255, 136, 0);
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: 2px;
   }
-  .error-color {
-    color: rgb(250, 74, 74);
-  }
-  .default-color {
-    color: var(--main-color);
-  }
+}
+
+mat-button-toggle-group {
+  --mat-button-toggle-height: 36px;
 }

@@ -15,7 +15,10 @@ import {
   ViewChild,
 } from '@angular/core';
 import { TabComponent } from './components/tab/tab.component';
-import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+import { NgTemplateOutlet } from '@angular/common';
+import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
+import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { DynamicTabsDirective } from './directives/dynamic-tabs.directive';
 import { ScrollableContainerDirective } from './directives/scrollable-container.directive';
 import { ActivatedRoute } from '@angular/router';
@@ -59,6 +62,14 @@ import { TabConfig } from './models/tab-config';
 @Component({
   selector: 'app-tabs-full',
   templateUrl: './tabs-full.component.html',
+  imports: [
+    NgTemplateOutlet,
+    FormsModule,
+    DragDropModule,
+    MatIconModule,
+    ScrollableContainerDirective,
+    DynamicTabsDirective,
+  ],
   styleUrls: ['./tabs-full.component.scss'],
 })
 export class TabsFullComponent implements AfterContentInit, OnDestroy {
@@ -74,6 +85,7 @@ export class TabsFullComponent implements AfterContentInit, OnDestroy {
    * @default false
    */
   @Input()
+  @HostBinding('class.dark')
   public darkMode: boolean = false;
 
   /**
@@ -133,7 +145,7 @@ export class TabsFullComponent implements AfterContentInit, OnDestroy {
    * @default 'var(--main-color)''
    */
   @Input()
-  public tabIndicatorColor: string = 'var(--main-color';
+  public tabIndicatorColor: string = 'var(--mat-sys-primary)';
 
   /**
    * Indica la posición del indicador de pestaña activa. (barra horizontal)

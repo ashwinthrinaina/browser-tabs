@@ -1,4 +1,32 @@
-<section class="gris-background">
+<header class="theme-bar">
+  <span class="theme-bar__title">Theme</span>
+  <div class="swatches" role="radiogroup" aria-label="Color palette">
+    @for (p of palettes; track p.name) {
+      <button
+        type="button"
+        class="swatch"
+        role="radio"
+        [attr.aria-checked]="theme.palette() === p.name"
+        [attr.aria-label]="p.name"
+        [title]="p.name"
+        [style.background]="p.swatch"
+        (click)="theme.palette.set(p.name)"
+      ></button>
+    }
+  </div>
+  <mat-button-toggle-group
+    hideSingleSelectionIndicator
+    aria-label="Color mode"
+    [value]="theme.mode()"
+    (change)="theme.mode.set($event.value)"
+  >
+    <mat-button-toggle value="light" title="Light"><mat-icon>light_mode</mat-icon></mat-button-toggle>
+    <mat-button-toggle value="dark" title="Dark"><mat-icon>dark_mode</mat-icon></mat-button-toggle>
+    <mat-button-toggle value="system" title="System"><mat-icon>brightness_auto</mat-icon></mat-button-toggle>
+  </mat-button-toggle-group>
+</header>
+
+<section class="tabs-demo">
   <app-tabs-full
     (tabSelected)="tabSelected($event)"
     (closeTabButton)="closeTabSelected($event)"
@@ -9,28 +37,25 @@
     [hasCloseableEmit]="true"
     [allCloseable]="true"
   >
-    <app-tab
-      [tabTitle]="tab.title"
-      [closeable]="true"
-      [code]="tab.code"
-      *ngFor="let tab of staticTabs"
-    >
-      <ng-container
-        *ngIf="tab.template; else projectedContent"
-        [ngTemplateOutlet]="tab.template"
-        [ngTemplateOutletContext]="{ data: tab.data }"
-      ></ng-container>
-      <ng-template #projectedContent>
-        <app-test [(testTitle)]="tab.title" [componentCode]="tab.code">
-          <mat-card style="height: 300px"
-            ><input type="text" /></mat-card></app-test
-      ></ng-template>
-    </app-tab>
+    @for (tab of staticTabs; track tab) {
+      <app-tab [tabTitle]="tab.title" [closeable]="true" [code]="tab.code">
+        @if (tab.template) {
+          <ng-container
+            [ngTemplateOutlet]="tab.template"
+            [ngTemplateOutletContext]="{ data: tab.data }"
+          ></ng-container>
+        } @else {
+          <app-test [(testTitle)]="tab.title" [componentCode]="tab.code">
+            <mat-card style="height: 300px"><input type="text" /></mat-card>
+          </app-test>
+        }
+      </app-tab>
+    }
   </app-tabs-full>
 </section>
 
 <ng-template #newTab let-data="data">
   <app-test [(testTitle)]="data.tabTitle" [componentCode]="data.code">
-    <mat-card style="height: 300px"
-      ><input type="text" /></mat-card></app-test
-></ng-template>
+    <mat-card style="height: 300px"><input type="text" /></mat-card>
+  </app-test>
+</ng-template>

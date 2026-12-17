@@ -1,6 +1,6 @@
 # Browser tab Component
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.0.4.
+Built with [Angular](https://angular.dev) 22 and Angular Material 22 (Material 3). Tests run on [Vitest](https://vitest.dev).
 
 I greatly appreciate your support and hope you find the component useful. Feel free to check it out and provide any additional feedback you may have. 🚀
 
@@ -22,14 +22,54 @@ This is an Angular component that provides a tabbed interface for your web appli
 - **Tab Content**: Each tab can have its own content, which can be customized.
 - **Tab Events**: You can listen to tab events such as tabAdded, tabRemoved, tabSelected, etc.
 
-## It works in progress
-![example 1](./assets%20readme/TabsComponent.gif)
+## Requirements
 
-![example 2](./assets%20readme/TabsComponent2.gif)
+- Node.js `^22.22.3`, `^24.15.0` or `>=26` (required by Angular 22)
+- npm
 
-![example 3](./assets%20readme/TabsComponent3.gif)
+## Getting started
 
-![Use example](./assets%20readme//example%20code.png)
+```bash
+npm install
+npm start          # dev server at http://localhost:4200
+```
+
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the dev server (`ng serve`) |
+| `npm run build` | Production build into `dist/tabs-component` |
+| `npm run watch` | Development build in watch mode |
+| `npm test` | Run the unit tests once with Vitest (`ng test`) |
+
+## Testing
+
+Unit tests use Vitest through Angular's `@angular/build:unit-test` builder, with jsdom as the DOM environment, so no browser is needed. Spec files are `src/**/*.spec.ts` and use Vitest's globals (`describe`, `it`, `expect`).
+
+```bash
+npm test                   # run all tests
+npx ng test --watch        # re-run on file changes
+```
+
+Components that contain `app-tabs-full` need a router in tests, because the tabs component injects `ActivatedRoute`:
+
+```ts
+TestBed.configureTestingModule({
+  imports: [AppComponent],
+  providers: [provideRouter([])],
+});
+```
+
+## Theming
+
+The component has no theme settings of its own. It reads the Material 3 system tokens (`--mat-sys-*`) that `mat.theme` defines in the host app, so it follows that app's palette and light/dark mode automatically. If no Material 3 theme is loaded, it falls back to a neutral light palette.
+
+The palette swatches and light/dark toggle in the demo come from `src/app/theme.service.ts`. That service is only part of the demo app; it isn't included in the published package.
+
+## Using the component
+
+The component is the `@ashwinthrinaina/browser-tabs` library in `projects/browser-tabs`; its npm README is `projects/browser-tabs/README.md`. Build it with `ng build browser-tabs` (output in `dist/browser-tabs`). The demo app imports it from `'@ashwinthrinaina/browser-tabs'`, which `tsconfig.json` maps to the library source.
+
+Import `TabsFullModule` into a standalone component (or NgModule). Templates use Angular's built-in control flow (`@for`, `@if`).
 
 ## Example of use
 
@@ -45,31 +85,28 @@ This is an Angular component that provides a tabbed interface for your web appli
     [hasCloseableEmit]="true"
     [allCloseable]="true"
   >
-    <app-tab
-      [tabTitle]="tab.title"
-      [closeable]="true"
-      [code]="tab.code"
-      *ngFor="let tab of staticTabs"
-    >
-      <ng-container
-        *ngIf="tab.template; else projectedContent"
-        [ngTemplateOutlet]="tab.template"
-        [ngTemplateOutletContext]="{ data: tab.data }"
-      ></ng-container>
-      <ng-template #projectedContent>
-        <app-test [(testTitle)]="tab.title" [componentCode]="tab.code">
-          <mat-card style="height: 300px"
-            ><input type="text" /></mat-card></app-test
-      ></ng-template>
-    </app-tab>
+    @for (tab of staticTabs; track tab) {
+      <app-tab [tabTitle]="tab.title" [closeable]="true" [code]="tab.code">
+        @if (tab.template) {
+          <ng-container
+            [ngTemplateOutlet]="tab.template"
+            [ngTemplateOutletContext]="{ data: tab.data }"
+          ></ng-container>
+        } @else {
+          <app-test [(testTitle)]="tab.title" [componentCode]="tab.code">
+            <mat-card style="height: 300px"><input type="text" /></mat-card>
+          </app-test>
+        }
+      </app-tab>
+    }
   </app-tabs-full>
 </section>
 
 <ng-template #newTab let-data="data">
   <app-test [(testTitle)]="data.tabTitle" [componentCode]="data.code">
-    <mat-card style="height: 300px"
-      ><input type="text" /></mat-card></app-test
-></ng-template>
+    <mat-card style="height: 300px"><input type="text" /></mat-card>
+  </app-test>
+</ng-template>
 ```
 
 #### Properties
@@ -91,3 +128,6 @@ This is an Angular component that provides a tabbed interface for your web appli
 - `tabSelected`: Emits when a tab is selected.
 - `addTabButtonClick`: Emits when clicking the add tab button.
 - ...
+## License
+
+MIT. See [LICENSE](LICENSE).

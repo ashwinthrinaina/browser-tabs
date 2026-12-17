@@ -6,14 +6,20 @@ import {
   QueryList,
   ViewChild,
   ViewChildren,
+  inject,
 } from '@angular/core';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatIconModule } from '@angular/material/icon';
+import { THEME_PALETTES, ThemeService } from '../theme.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { TestComponent } from './test/test.component';
-import { TabsFullModule } from '../components/tabs/tabs-full.module';
-import { TabsFullComponent } from '../components/tabs/tabs-full.component';
-import { TabComponent } from '../components/tabs/components/tab/tab.component';
-import { TabConfig } from '../components/tabs/models/tab-config';
+import {
+  TabComponent,
+  TabConfig,
+  TabsFullComponent,
+  TabsFullModule,
+} from '@ashwinthrinaina/browser-tabs';
 
 @Component({
   selector: 'app-example',
@@ -24,11 +30,16 @@ import { TabConfig } from '../components/tabs/models/tab-config';
     CommonModule,
     MatCardModule,
     MatButtonModule,
+    MatButtonToggleModule,
+    MatIconModule,
     TabsFullModule,
     TestComponent,
   ],
 })
 export class ExampleComponent {
+  protected readonly theme = inject(ThemeService);
+  protected readonly palettes = THEME_PALETTES;
+
   @ViewChild(TabsFullComponent)
   tabsFullComponent: TabsFullComponent;
   @ViewChild('newTab')
@@ -102,7 +113,7 @@ export class ExampleComponent {
   }
 
   closeTabSelected(tab: TabComponent) {
-    const userConfirmed = confirm(`¿Desea cerrar la pestaña ${tab.tabTitle}?`);
+    const userConfirmed = confirm(`Are you sure you want to close ${tab.tabTitle}?`);
 
     if (userConfirmed) {
       this.tabsFullComponent.closeTab(tab);

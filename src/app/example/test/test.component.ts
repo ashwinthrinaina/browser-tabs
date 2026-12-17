@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { MatCardModule } from '@angular/material/card';
 import { FormsModule } from '@angular/forms';
 
@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './test.component.html',
   styleUrls: ['./test.component.scss'],
   standalone: true,
-  imports: [CommonModule, MatCardModule, FormsModule],
+  imports: [MatCardModule, FormsModule],
 })
 export class TestComponent {
   /**

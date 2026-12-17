@@ -1,52 +1,89 @@
+@use "sass:map";
+@use "@angular/material" as mat;
+
+// ---------------------------------------------------------------------------
+// Material 3 theme
+//
+// The default theme is green (to match --main-color). Extra palettes are
+// emitted as `html.theme-<name>` classes and the light/dark mode is set with
+// `html.mode-light | mode-dark | mode-system`; ThemeService toggles both.
+// Every component reads colors from the --mat-sys-* tokens these produce.
+// ---------------------------------------------------------------------------
+
+$palettes: (
+  "green": mat.$green-palette,
+  "azure": mat.$azure-palette,
+  "violet": mat.$violet-palette,
+  "rose": mat.$rose-palette,
+  "orange": mat.$orange-palette,
+  "cyan": mat.$cyan-palette,
+);
+
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        primary: map.get($palettes, "green"),
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+
+  &.mode-dark {
+    color-scheme: dark;
+  }
+
+  &.mode-system {
+    color-scheme: light dark;
+  }
+}
+
+@each $name, $palette in $palettes {
+  @if $name != "green" {
+    html.theme-#{$name} {
+      @include mat.theme((color: (primary: $palette, tertiary: mat.$blue-palette)));
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Base
+// ---------------------------------------------------------------------------
+
 * {
   box-sizing: border-box;
   margin: 0;
 }
+
+html,
 body {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  position: relative;
-}
-body,
-html {
   height: 100%;
   overflow: auto;
-  background-color: rgb(233, 233, 233);
 }
-:root {
-  /** * THEME LIGHT */
-  --main-bg-color-light: rgba(255, 255, 255);
-  /* tabs colors */
-  --tabs-header-bg-color: rgb(231, 234, 236);
-  --tabs-bg-color: var(--tabs-header-bg-color);
-  --tabs-selected-bg-color: var(--main-bg-color-light);
-  --tabs-hover-bg-color: rgb(240, 243, 245);
-  --tabs-text-color: rgb(88, 92, 95);
-  --tabs-hover-text-color: rgb(88, 92, 95);
-  --tabs-selected-text-color: rgb(47, 48, 49);
-  --tabs-height: 2.2rem;
-  /** * THEME DARK */
-  --main-bg-color-dark: rgb(49, 53, 57);
-  /* tabs colors */
-  --dark-tabs-header-bg-color: rgb(31, 32, 35);
-  --dark-tabs-bg-color: var(--main-bg-color-dark);
-  --dark-tabs-selected-bg-color: var(--dark-tabs-header-bg-color);
-  --dark-tabs-hover-bg-color: #25282b;
-  --dark-tabs-text-color: rgb(134, 136, 138);
-  --dark-tabs-hover-text-color: rgb(255, 255, 255);
-  --dark-tabs-selected-text-color: rgb(221, 226, 231);
 
-  /** * THEME COLORS */
-  --main-color: #339900;
+body {
+  font: var(--mat-sys-body-large);
+  background: var(--mat-sys-surface-container);
+  color: var(--mat-sys-on-surface);
+  position: relative;
+}
+
+:root {
+  // Accent used by the tabs and the demo; follows the active theme.
+  --main-color: var(--mat-sys-primary);
 }
 
 .success-color {
-  color: #339900;
+  color: light-dark(#2e7d32, #81c995);
 }
 .warning-color {
-  color: rgb(255, 136, 0);
+  color: light-dark(#b25e00, #ffb74d);
 }
 .error-color {
-  color: rgb(250, 74, 74);
+  color: var(--mat-sys-error);
 }
 .default-color {
   color: var(--main-color);

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ContentChild,
@@ -12,6 +13,7 @@ import { statusTabIcon } from '../../models/status-icon.type';
 @Component({
   selector: 'app-tab',
   templateUrl: './tab.component.html',
+  imports: [NgTemplateOutlet],
 })
 export class TabComponent {
   /**

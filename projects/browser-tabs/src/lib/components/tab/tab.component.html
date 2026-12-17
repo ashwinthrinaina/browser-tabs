@@ -1,0 +1,9 @@
+@if (tabContentDirective || template) {
+  <ng-container
+    [ngTemplateOutlet]="tabContentDirective?.templateRef || template"
+    [ngTemplateOutletContext]="{ data: dataContext }"
+  ></ng-container>
+} @else {
+  <ng-content></ng-content>
+}
+

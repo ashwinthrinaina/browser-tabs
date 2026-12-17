@@ -3,34 +3,50 @@ select,
 textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
   resize: vertical;
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface);
+  background: var(--mat-sys-surface-container-lowest);
+
+  &:focus {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: -1px;
+    border-color: transparent;
+  }
+}
+
+h2 {
+  font: var(--mat-sys-title-large);
+  margin-bottom: 16px;
 }
 
 label {
+  font: var(--mat-sys-body-large);
+  color: var(--mat-sys-on-surface-variant);
   padding: 12px 12px 12px 0;
   display: inline-block;
 }
 
 input[type="submit"] {
-  background-color: var(--color-primary);
-  color: white;
+  background-color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font: var(--mat-sys-label-large);
   padding: 12px 20px;
   border: none;
-  border-radius: 4px;
+  border-radius: 999px;
   cursor: pointer;
   float: right;
 }
 
 input[type="submit"]:hover {
-  // aclarar el color
-  background-color: var(--color-primary-light);
+  background-color: color-mix(in srgb, var(--mat-sys-primary) 88%, var(--mat-sys-on-primary));
 }
 
 .container {
-  border-radius: 5px;
-  background-color: #f2f2f2;
+  border-radius: 12px;
+  background-color: var(--mat-sys-surface-container-low);
   padding: 20px;
 }
 
